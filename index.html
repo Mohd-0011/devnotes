@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevNotes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-header">
+        <span class="app-name">DevNotes</span>
+        <button class="btn-new" id="btnNew" title="New note (Ctrl+N)">+ New</button>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search notes…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <ul class="note-list" id="noteList"></ul>
+
+      <div class="sidebar-footer">
+        <span class="note-count" id="noteCount"></span>
+      </div>
+
+    </aside>
+
+    <!-- ── Main ── -->
+    <main class="main" id="main">
+
+      <!-- Empty state (shown when no note is open) -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">&#128221;</div>
+        <h2>No note open</h2>
+        <p>Select a note from the sidebar or create a new one.</p>
+        <button class="btn-create-first" id="btnCreateFirst">Create your first note</button>
+      </div>
+
+      <!-- Editor area (hidden until a note is open) -->
+      <div class="editor-area hidden" id="editorArea">
+
+        <div class="editor-toolbar">
+          <span class="current-note-title" id="currentNoteTitle">Untitled</span>
+          <div class="toolbar-right">
+            <span class="save-status" id="saveStatus"></span>
+            <button class="btn-delete-note" id="btnDelete" title="Delete this note">Delete</button>
+          </div>
+        </div>
+
+        <div class="panes">
+
+          <div class="pane pane-editor">
+            <div class="pane-label">EDITOR</div>
+            <textarea
+              id="editor"
+              class="editor"
+              placeholder="# Note title&#10;&#10;Start writing markdown…"
+              spellcheck="false"
+              autocomplete="off"
+            ></textarea>
+          </div>
+
+          <div class="pane-divider"></div>
+
+          <div class="pane pane-preview">
+            <div class="pane-label">PREVIEW</div>
+            <div id="preview" class="preview markdown-body"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
